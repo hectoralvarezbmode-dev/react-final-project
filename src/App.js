@@ -1,19 +1,21 @@
 import './index.css';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Nav from './pages/Nav';
+import Home from './pages/Home.jsx';
+import MovieDetails from './pages/MovieDetails';
 
 function App() {
   return (
     <Router>
 
     <div className="App">
-      <Nav>
+      <Nav/>
 
       <Routes>
-        <Route path="/"> </Route>  
-        <Route path=":imdb"> </Route>  
+        <Route path="/" element={<Home/>}></Route>  
+        <Route path=":imdb" element={<MovieDetails />}> </Route>  
       </Routes>  
-      </Nav>
+      
     </div>
     </Router>
   );
