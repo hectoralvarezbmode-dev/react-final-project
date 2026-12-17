@@ -1,10 +1,11 @@
 import React from 'react';
-import Layout from './Layout';
+import MovieCard from './MovieCard';
+
 
 
 const Home = () => {
   return ( 
-    <div>
+    <div className='main'>
       <div className="controls">
         <p id="resultsInfo" className="resultsInfo">Showing: Avengers</p>
         <div className="sort__container">
@@ -18,7 +19,10 @@ const Home = () => {
           </select>
         </div>
       </div>
-      <Layout></Layout>
+      <div className="movies-grid">
+
+      <MovieCard />
+      </div>
     </div>
    );
 }
