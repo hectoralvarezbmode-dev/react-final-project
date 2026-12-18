@@ -1,7 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
 import logo from '../assets/fes-logo.png'
+import axios, { Axios } from 'axios';
 
-const Nav = () => {
+const Nav = ({onMoviesFound, onLoadingChange}) => {
+async function handleSearch(event) {
+    event.preventDefault();
+    onLoadingChange(true)
+    const searchTerm = event.currentTarget.elements.searchInput.value.trim();
+    if (!searchTerm) return;
+
+    const response = await axios.get(
+      `https://www.omdbapi.com/?apikey=77879732&s=${encodeURIComponent(searchTerm) }`
+    )
+
+    onMoviesFound(Array.isArray(response.data.Search) ? response.data.Search : []); 
+    onLoadingChange(false)
+  }
+
+ 
+  
   return ( 
     <nav className='nav'>
       <div className="logo">
@@ -10,7 +27,7 @@ const Nav = () => {
           <span>Simplified</span> Flix
           </div>
       </div>
-      <form action="search" className="search-form" id="search-form">
+      <form action="search" className="search-form" id="search-form" onSubmit={handleSearch}>
         <div className="search-form__group">
           <label htmlFor="searchInput"></label>
           <input type="text" placeholder="Search movies..." name='searchInput' className="search-form__input" id="searchInput" />

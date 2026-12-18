@@ -4,20 +4,19 @@ import Nav from './pages/Nav';
 import Home from './pages/Home.jsx';
 import MovieDetails from './pages/MovieDetails';
 import Footer from './pages/Footer.jsx'
+import Layout from './pages/Layout.jsx';
 
 function App() {
   return (
     <Router>
 
     <div className="App">
-      <Nav/>
-
       <Routes>
-        <Route path="/" element={<Home/>}></Route>  
-        <Route path=":imdb" element={<MovieDetails />}> </Route>  
-      </Routes>  
-      
-      <Footer />
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path=":imdb" element={<MovieDetails />} />
+        </Route>
+      </Routes>
     </div>
     </Router>
   );
