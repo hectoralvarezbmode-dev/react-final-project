@@ -2,21 +2,34 @@ import React, { useState } from 'react';
 import logo from '../assets/fes-logo.png'
 import axios, { Axios } from 'axios';
 
-const Nav = ({onMoviesFound, onLoadingChange}) => {
+const Nav = ({onMoviesFound, onLoadingChange, onError, onSearch}) => {
+  
 async function handleSearch(event) {
     event.preventDefault();
     onLoadingChange(true)
     const searchTerm = event.currentTarget.elements.searchInput.value.trim();
+    onSearch(searchTerm)
+    onError("")
+    onMoviesFound([])
     if (!searchTerm) return;
 
-    const response = await axios.get(
+    try {const response = await axios.get(
       `https://www.omdbapi.com/?apikey=77879732&s=${encodeURIComponent(searchTerm) }`
     )
-
-    onMoviesFound(Array.isArray(response.data.Search) ? response.data.Search : []); 
+    if (response.data.Response === "True") {
+      onMoviesFound(Array.isArray(response.data.Search) ? response.data.Search : []); 
+      onLoadingChange(false)
+    } else {
+      onError("No movies found")
+      onMoviesFound([])
+    }
+  } catch (err) {
+    onMoviesFound([])
+    onError("Something went wrong. Please try again.")
+  } finally {
     onLoadingChange(false)
   }
-
+  }
  
   
   return ( 

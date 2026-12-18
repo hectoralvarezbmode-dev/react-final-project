@@ -11,6 +11,8 @@ const Layout = () => {
   const [searchedMovies, setSearchedMovies] = useState([])
   const [isLoading, setIsLoading] = useState(false)
   const [missingImage, setMissingImage] = useState(false)
+  const [error, setError] = useState();
+  const [search, setSearch] = useState("")
 //   return ( 
 //     <div>
 
@@ -25,11 +27,10 @@ const Layout = () => {
 //       <Footer />
 //     </div>
 // );
-
 return (
     <div>
-      <Nav onMoviesFound={setSearchedMovies} onLoadingChange={setIsLoading} onNoImage={setMissingImage}/>
-      <Outlet context={{ searchedMovies, isLoading, missingImage }} />
+      <Nav onMoviesFound={setSearchedMovies} onLoadingChange={setIsLoading} onNoImage={setMissingImage} onError={setError} onSearch={setSearch}/>
+      <Outlet context={{ searchedMovies, isLoading, missingImage, error, search }} />
       <Footer />
     </div>
   )

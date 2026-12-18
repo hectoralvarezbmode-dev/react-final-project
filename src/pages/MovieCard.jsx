@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useOutletContext } from "react-router-dom";
-import blur from "../assets/bg-movie-blur.png";
 
 //77879732
-const MovieCard = () => {
-  const { searchedMovies, isLoading } = useOutletContext();
+const MovieCard = ({sort}) => {
+  const { searchedMovies, isLoading, error} = useOutletContext();
   const [movies, setMovies] = useState([]);
   const [skeleton, setSkeleton] = useState([]);
   const moviesToDisplay = searchedMovies.length > 0 ? searchedMovies : movies;
+  const sortedMovies = [...moviesToDisplay];
+  
   //  const skeletonForSearch = searchedMovies.length > 0
 
   async function fetchMovies() {
@@ -23,6 +24,15 @@ const MovieCard = () => {
   useEffect(() => {
     fetchMovies();
   }, []);
+  if (sort === "a-z") {
+    sortedMovies.sort((a, b) => a.Title.localeCompare(b.Title));
+  } else if (sort === "z-a") {
+    sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
+  } else if (sort === "oldest") {
+    sortedMovies.sort((a, b) => parseInt(a.Year, 10) - parseInt(b.Year, 10));
+  } else if (sort === "newest") {
+    sortedMovies.sort((a, b) => parseInt(b.Year, 10) - parseInt(a.Year, 10));
+  }
 
   function MoviePoster({ movie }) {
     const [hasError, setHasError] = useState(false);
@@ -43,7 +53,7 @@ const MovieCard = () => {
     );
   }
 
-  return skeleton
+  return error ? (<div></div>) : (skeleton
     ? new Array(10).fill(0).map((_, index) => (
         <div className="movie-card movie-card--skeleton" key={index}>
           <div className="movie-card__img--skeleton"></div>
@@ -59,7 +69,8 @@ const MovieCard = () => {
             <div className="movie-card__year--skeleton"></div>
           </div>
         ))
-      : moviesToDisplay.map((movie) => (
+      : 
+      sortedMovies.map((movie) => (
           <div className="movie-card" key={movie.imdbID}>
             <a href={`/${movie.imdbID}`}>
               <MoviePoster movie={movie}/>
@@ -67,7 +78,7 @@ const MovieCard = () => {
               <p className="movie-card__year">{movie.Year}</p>
             </a>
           </div>
-        ));
+        )))
 };
 
 export default MovieCard;
