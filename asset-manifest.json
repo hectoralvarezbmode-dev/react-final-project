@@ -1,0 +1,17 @@
+{
+  "files": {
+    "main.css": "/react-final-project/static/css/main.076bf6b5.css",
+    "main.js": "/react-final-project/static/js/main.a0380c5d.js",
+    "static/js/453.94037854.chunk.js": "/react-final-project/static/js/453.94037854.chunk.js",
+    "static/media/fes-logo.png": "/react-final-project/static/media/fes-logo.75a3b889d6cbc2c4ae55.png",
+    "static/media/bg-movie-blur.png": "/react-final-project/static/media/bg-movie-blur.58a52473d0ca6d00f9db.png",
+    "index.html": "/react-final-project/index.html",
+    "main.076bf6b5.css.map": "/react-final-project/static/css/main.076bf6b5.css.map",
+    "main.a0380c5d.js.map": "/react-final-project/static/js/main.a0380c5d.js.map",
+    "453.94037854.chunk.js.map": "/react-final-project/static/js/453.94037854.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.076bf6b5.css",
+    "static/js/main.a0380c5d.js"
+  ]
+}
