@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
 import Nav from './Nav';
-import { Route, Routes } from 'react-router-dom';
-import Home from './Home';
-import MovieDetails from './MovieDetails';
 import Footer from './Footer';
 import { Outlet } from 'react-router-dom';
 
