@@ -10,20 +10,7 @@ const Layout = () => {
   const [missingImage, setMissingImage] = useState(false)
   const [error, setError] = useState();
   const [search, setSearch] = useState("")
-//   return ( 
-//     <div>
 
-// <Nav onMoviesFound={setSearchedMovies}/>
-// <Outlet context={{searchedMovies}} />
-
-//       <Routes>
-//         <Route path="/" element={<Home/>}></Route>  
-//         <Route path=":imdb" element={<MovieDetails />}> </Route>  
-//       </Routes>  
-      
-//       <Footer />
-//     </div>
-// );
 return (
     <div>
       <Nav onMoviesFound={setSearchedMovies} onLoadingChange={setIsLoading} onNoImage={setMissingImage} onError={setError} onSearch={setSearch}/>

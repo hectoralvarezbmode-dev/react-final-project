@@ -7,16 +7,17 @@ const MovieDetails = () => {
   const [movie, setMovie] = useState([])
   const [skeleton, setSkeleton] = useState()
 
-  async function getMovie() {
+  
+
+  useEffect(() => {
+    async function getMovie() {
     setSkeleton(true)
     const response = await axios.get(`https://www.omdbapi.com/?i=${imdb}&apikey=77879732`)
     setMovie(response.data)
     setSkeleton(false)
   }
-
-  useEffect(() => {
     getMovie()
-  }, [])
+  }, [imdb])
   return ( 
 
     skeleton ? (<div className="main">
@@ -27,7 +28,7 @@ const MovieDetails = () => {
       </div>
         <div className='movie-details__content'>
           <div className="movie-details__poster--wrapper">
-          <img src={movie.Poster} className='movie-details__poster--skeleton'/>
+          <img src={movie.Poster} className='movie-details__poster--skeleton' alt=''/>
           <div className="movie-details__info--skeleton">
             <h1 className="movie-details__title--skeleton">{movie.Title}</h1>
             <div className="movie-details__info-line--skeleton"></div>
@@ -72,7 +73,7 @@ const MovieDetails = () => {
       </div>
         <div className='movie-details__content'>
           <div className="movie-details__poster--wrapper">
-          <img src={movie.Poster} className='movie-details__poster'/>
+          <img src={movie.Poster} className='movie-details__poster'alt=''/>
           <div className="movie-details__info">
             <h1 className="movie-details__title">{movie.Title}</h1>
             <p className="movie-details__year">
